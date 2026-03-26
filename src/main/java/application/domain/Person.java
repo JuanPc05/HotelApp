@@ -1,11 +1,12 @@
 package application.domain;
 
-import java.util.List;
-// La primera clase que vamos a crear Persona, por que de esta dependen empleado y huesped
+// ORDEN DE CREACIÓN: Comenzamos con Person porque es la clase base
+// de la cual heredarán Employee y Guest en nuestro modelo de dominio
 
 public class Person {
 
-    // lo primero es agregar los atributos segun el UML
+    // ATRIBUTOS: Definimos las propiedades según el diagrama UML
+    // Todos son private para encapsular el estado interno de la clase
 
     private int id;
     private String name;
@@ -15,18 +16,21 @@ public class Person {
     private Boolean state;
 
 
-    // Constructors
+    // CONSTRUCTORES: Permiten crear instancias de diferentes formas
 
-    //constructores son dos: uno vacio,
-    // y el otro con los parametros
-
+    // Constructor vacío: útil para frameworks (JPA, Hibernate)
+    // y cuando queremos construir el objeto paso a paso con setters
     public Person() {
     }
 
+    // Constructor con email: usado cuando solo necesitamos
+    // identificar a la persona por su correo (ej: búsquedas)
     public Person(String email){
         this.email = email;
     }
 
+    // Constructor completo: inicializa todos los atributos
+    // Útil cuando ya tenemos toda la información disponible
     public Person(int id, String name, String lastName, String email, String password, Boolean state) {
         this.id = id;
         this.name = name;
@@ -36,8 +40,10 @@ public class Person {
         this.state = state;
     }
 
-    // Getters and Setters: se utilizan para cumplir el principio de abierto cerrado
-    // permitiendo acceder a los valores con get o modificandolos con set
+    // GETTERS Y SETTERS: Implementan el principio de ENCAPSULACIÓN
+    // - get: permite LEER el valor sin exponer el atributo directamente
+    // - set: permite MODIFICAR el valor de forma controlada
+    // Esto protege la integridad de los datos (principio abierto/cerrado)
 
     public int getId(){
         return id;
@@ -87,7 +93,9 @@ public class Person {
         this.state = state;
     }
 
-    //to string: funciona para entender el objeto y que java lo muestre de manera legible
+    // TO STRING: Convierte el objeto a una representación legible en texto
+    // Útil para debugging, logs y visualización del estado del objeto
+    // Sin esto, Java mostraría algo como: Person@15db9742
 
 
     @Override
