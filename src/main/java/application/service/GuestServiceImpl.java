@@ -7,6 +7,7 @@ import application.repository.GuestRepository;
 import java.util.Optional;
 import java.util.Scanner;
 
+
 public class GuestServiceImpl implements GuestService {
 
     Scanner sc = new Scanner(System.in);
@@ -41,7 +42,8 @@ public class GuestServiceImpl implements GuestService {
         System.out.println("Ingrese el password ");
         String password = sc.nextLine();
         guest.setPassword(password);
-        System.out.println("Estado Huesped ");        boolean state = sc.nextBoolean();
+        System.out.println("Estado Huesped ");
+        boolean state = sc.nextBoolean();
         guest.setState(state);
         System.out.println("Origen");
         String origin = sc.nextLine();

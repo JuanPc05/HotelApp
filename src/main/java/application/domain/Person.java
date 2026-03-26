@@ -1,10 +1,11 @@
 package application.domain;
 
 import java.util.List;
+// La primera clase que vamos a crear Persona, por que de esta dependen empleado y huesped
 
 public class Person {
 
-    // Person Atributes
+    // lo primero es agregar los atributos segun el UML
 
     private int id;
     private String name;
@@ -15,6 +16,9 @@ public class Person {
 
 
     // Constructors
+
+    //constructores son dos: uno vacio,
+    // y el otro con los parametros
 
     public Person() {
     }
@@ -32,7 +36,8 @@ public class Person {
         this.state = state;
     }
 
-    // Getters and Setters
+    // Getters and Setters: se utilizan para cumplir el principio de abierto cerrado
+    // permitiendo acceder a los valores con get o modificandolos con set
 
     public int getId(){
         return id;
@@ -81,6 +86,9 @@ public class Person {
     public void setState(Boolean state) {
         this.state = state;
     }
+
+    //to string: funciona para entender el objeto y que java lo muestre de manera legible
+
 
     @Override
     public String toString() {

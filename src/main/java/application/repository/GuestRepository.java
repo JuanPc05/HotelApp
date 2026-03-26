@@ -5,7 +5,7 @@ import application.domain.Guest;
 
 public class GuestRepository {
 
-    public Guest saveGuest(Guest guest){
+    public Guest createGuest(Guest guest){
 
         return guest;
 
